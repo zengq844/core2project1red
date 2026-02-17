@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>The Garden · A Red Dream</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:#f6f3ea;
+  font-family:"Songti SC","Noto Serif SC",serif;
+  overflow:hidden;
+}
+
+/* 背景 */
+.lotus{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(120,150,130,0.05);
+  animation:drift 80s linear infinite;
+}
+.lotus.one{width:420px;height:420px;top:55%;left:10%;}
+.lotus.two{width:520px;height:520px;top:15%;left:65%;animation-duration:100s;}
+
+@keyframes drift{
+  from{transform:translateX(0)}
+  to{transform:translateX(60px)}
+}
+
+.flower{
+  position:absolute;
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  background:rgba(210,170,175,0.10);
+  animation:bloom 90s ease-in-out infinite;
+}
+@keyframes bloom{
+  0%{opacity:.5;transform:scale(1)}
+  50%{opacity:.8;transform:scale(1.05)}
+  100%{opacity:.5;transform:scale(1)}
+}
+
+.stage{
+  position:absolute;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  z-index:2;
+  padding:40px;
+  opacity:0;
+  transition:opacity 1.5s ease;
+}
+.stage.active{
+  display:flex;
+  opacity:1;
+}
+
+.en{
+  font-size:30px;
+  font-weight:300;
+  letter-spacing:1px;
+  color:#1f1f1f;
+  margin-top:8px;
+}
+
+.zh{
+  font-size:16px;
+  letter-spacing:1px;
+  color:#666;
+  margin-top:6px;
+}
+
+.option{
+  margin:35px 0;
+  cursor:pointer;
+  transition:.3s;
+}
+.option:hover{opacity:.55}
+
+.back{
+  margin-top:40px;
+  font-size:14px;
+  color:#888;
+  cursor:pointer;
+}
+
+.ripple{
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(90,100,95,0.3);
+  transform:translate(-50%,-50%);
+  animation:ripple 1.3s ease-out forwards;
+  pointer-events:none;
+  z-index:1;
+}
+@keyframes ripple{
+  from{width:0;height:0;opacity:.6}
+  to{width:260px;height:260px;opacity:0}
+}
+</style>
+</head>
+
+<body onclick="createRipple(event)">
+
+<div class="flower" style="top:30%;left:20%"></div>
+<div class="flower" style="top:65%;left:72%"></div>
+<div class="lotus one"></div>
+<div class="lotus two"></div>
+
+<!-- 开始 -->
+<div class="stage active" id="start">
+  <div>
+    <div class="en">You enter the Grand View Garden.</div>
+    <div class="zh">你走进大观园。</div>
+
+    <div class="option" onclick="go(event,'feast')">
+      <div class="en">Walk toward the sound of laughter.</div>
+      <div class="zh">循笑声而去。</div>
+    </div>
+
+    <div class="option" onclick="go(event,'alone')">
+      <div class="en">Remain beneath the quiet trees.</div>
+      <div class="zh">独坐花阴。</div>
+    </div>
+
+    <div class="option" onclick="go(event,'dream')">
+      <div class="en">Follow a distant voice into mist.</div>
+      <div class="zh">入雾随声。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 花宴 -->
+<div class="stage" id="feast">
+  <div>
+    <div class="en">Silk sleeves shimmer.  
+Wine is poured.  
+Nothing seems fragile.</div>
+    <div class="zh">衣袂流光，杯酒往来。</div>
+
+    <div class="option" onclick="go(event,'fade')">
+      <div class="en">Yet you sense it cannot remain.</div>
+      <div class="zh">盛极难久。</div>
+    </div>
+
+    <div class="back" onclick="back(event)">Return</div>
+  </div>
+</div>
+
+<div class="stage" id="fade">
+  <div>
+    <div class="en">Petals fall.  
+Laughter thins into distance.</div>
+    <div class="zh">花落，人散。</div>
+    <div class="back" onclick="back(event)">Return</div>
+  </div>
+</div>
+
+<!-- 独处 -->
+<div class="stage" id="alone">
+  <div>
+    <div class="en">Rain gathers along the eaves.  
+Memory gathers within you.</div>
+    <div class="zh">听雨忆旧。</div>
+
+    <div class="option" onclick="go(event,'tears')">
+      <div class="en">Let the tears remain unseen.</div>
+      <div class="zh">泪自无声。</div>
+    </div>
+
+    <div class="back" onclick="back(event)">Return</div>
+  </div>
+</div>
+
+<div class="stage" id="tears">
+  <div>
+    <div class="en">The rain continues.  
+So does the quiet ache.</div>
+    <div class="zh">雨未歇。</div>
+    <div class="back" onclick="back(event)">Return</div>
+  </div>
+</div>
+
+<!-- 梦 -->
+<div class="stage" id="dream">
+  <div>
+    <div class="en">Mist enfolds the garden.  
+A voice asks softly:  
+“Do you wish to awaken?”</div>
+    <div class="zh">雾起，问可醒否。</div>
+
+    <div class="option" onclick="go(event,'leave')">
+      <div class="en">Depart without turning back.</div>
+      <div class="zh">不回首。</div>
+    </div>
+
+    <div class="back" onclick="back(event)">Return</div>
+  </div>
+</div>
+
+<div class="stage ending" id="leave">
+  <div>
+    <div class="en">You walk beyond the garden walls.  
+The world fades.</div>
+    <div class="zh">出园而去。</div>
+  </div>
+</div>
+
+<!-- 统一终章 -->
+<div class="stage" id="final">
+  <div>
+    <div class="en">All was but a dream.</div>
+    <div class="zh">不过一场梦。</div>
+  </div>
+</div>
+
+<script>
+let historyStack=["start"];
+let timer=null;
+
+function go(e,id){
+  e.stopPropagation();
+  createRipple(e);
+
+  document.querySelectorAll(".stage").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  historyStack.push(id);
+
+  if(id==="leave"||id==="fade"||id==="tears"){
+    timer=setTimeout(()=>{
+      showFinal();
+    },4000);
+  }
+}
+
+function back(e){
+  e.stopPropagation();
+  createRipple(e);
+  if(historyStack.length>1){
+    historyStack.pop();
+    let prev=historyStack[historyStack.length-1];
+    document.querySelectorAll(".stage").forEach(s=>s.classList.remove("active"));
+    document.getElementById(prev).classList.add("active");
+  }
+}
+
+function showFinal(){
+  document.querySelectorAll(".stage").forEach(s=>s.classList.remove("active"));
+  document.getElementById("final").classList.add("active");
+}
+
+function createRipple(e){
+  const r=document.createElement("div");
+  r.className="ripple";
+  r.style.left=e.clientX+"px";
+  r.style.top=e.clientY+"px";
+  document.body.appendChild(r);
+  setTimeout(()=>r.remove(),1300);
+}
+</script>
+
+</body>
+</html>
